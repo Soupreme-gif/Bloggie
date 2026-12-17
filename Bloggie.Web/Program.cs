@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // builder.services is used to add middleware to our application
 builder.Services.AddRazorPages();
+builder.Services.AddControllers();
 
 builder.Services.AddDbContext<BloggieDbContext>(options =>
 options.UseSqlServer(
@@ -33,5 +34,6 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
+app.MapControllers();
 
 app.Run();

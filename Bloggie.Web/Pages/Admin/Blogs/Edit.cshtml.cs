@@ -15,6 +15,9 @@ namespace Bloggie.Web.Pages.Admin.Blogs
         [BindProperty]
         public BlogPost BlogPost { get; set; }
 
+        [BindProperty]
+        public IFormFile FeaturedImage { get; set; }
+
         public EditModel(IBlogPostRepository blogPostRepository)
         {
             _blogPostRepository = blogPostRepository;
@@ -37,7 +40,7 @@ namespace Bloggie.Web.Pages.Admin.Blogs
 
                 var notification = new Notification
                 {
-                    Message = "Blog successfully deleted!",
+                    Message = "Blog successfully updated!",
                     Type = Enums.NotificationType.Success
                 };
 

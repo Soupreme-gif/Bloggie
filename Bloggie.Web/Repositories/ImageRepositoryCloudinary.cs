@@ -11,7 +11,7 @@ namespace Bloggie.Web.Repositories
 
         public ImageRepositoryCloudinary(IConfiguration configuration) 
         {
-            // the account variable get set to all of the Cloudinary information inside the appsettings.json file
+            // the account variable gets set to all of the Cloudinary information inside the appsettings.json file
             account = new Account(configuration.GetSection("Cloudinary")["CloudName"],
                 configuration.GetSection("Cloudinary")["ApiKey"],
                 configuration.GetSection("Cloudinary")["ApiSecret"]);

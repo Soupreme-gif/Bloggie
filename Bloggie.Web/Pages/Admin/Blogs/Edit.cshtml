@@ -39,6 +39,20 @@
                     <input type="text" class="form-control" id="shortDescription" asp-for="BlogPost.ShortDescription">
                 </div>
 
+                @* <div class="mb-3">
+                <label for="" class="form-label">Featured Image Upload</label>
+                <input type="file" id="featuredImageUpload" asp-for="FeaturedImage"/>
+                @if (Model.Blogpost.FeaturedImageUrl != null)
+                {
+                   <img src="@Model.Blogpost.FeaturedImageUrl" id="featuredImageDisplay" style="display:none; width:300px;" />
+                } 
+                else 
+                {
+                   <img src="" id="featuredImageDisplay" style="display:none; width:300px;" />
+                }
+                </div> 
+                *@
+
                 <div class="mb-3">
                     <label for="featuredImageUrl" class="form-label">Featured Image Url</label>
                     <input type="text" class="form-control" id="featuredImageUrl" asp-for="BlogPost.FeaturedImageUrl">
@@ -81,5 +95,47 @@ else
     <div class="container">
         <p>Blog Post Not Found!</p>
     </div>
+}
+
+@section Scripts {
+
+    // does not work need to find a different framework to deal with this
+        
+    // var editor = new FroalaEditor('#content', {
+    //     imageUploadUrl: '/api/images'
+    // });
+
+    // does not work need to find a different way to do the same api call that this is trying to do
+
+    // const featuredImageUploadElement = document.getElementById('featuredImageUpload')
+    // const featuredImageUrl = document.getElementById('featuredImageUrl')
+    // const featuredImageDisplay = document.getElementById('featuredImageDisplay')
+
+        
+    // async function uploadFeaturedImage(e: Event) {
+
+    //     console.log(e?.target?.files[0]);
+
+    //     let data = new FormData();
+    //     data.append('file', e?.target?.files[0])
+
+    //     await fetch('/api/images', {
+    //         method: 'POST',
+    //         headers: {
+    //             'Accept': '*/*'
+    //         },
+    //         body: data
+    //     }).then(respone => Response.json())
+    //         .then(result => {
+    //              featuredImageUrl = result.link;
+    //              featuredImageDisplay.style.display = 'block';
+    //              featuredImageDisplay.src = result.link;
+    // })
+
+
+    // }
+
+    // featuredImageUploadElement?.addEventListener('submit', uploadFeaturedImage);
+
 }
 

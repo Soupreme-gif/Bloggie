@@ -32,10 +32,12 @@
                 <input type="text" class="form-control" id="shortDescription" asp-for="AddBlogPostRequest.ShortDescription">
             </div>
 
-            <div class="mb-3">
+            @* <div class="mb-3">
                 <label for="" class="form-label">Featured Image Upload</label>
                 <input type="file" id="featuredImageUpload" asp-for="FeaturedImage"/>
-            </div>
+                <img src="" id="featuredImageDisplay" style="display:none; width:300px;" />
+            </div> *@
+
 
             <div class="mb-3">
                 <label for="featuredImageUrl" class="form-label">Featured Image Url</label>
@@ -74,9 +76,17 @@
 @section Scripts {
     <script>
 
+        // does not work need to find a different framework to deal with this
+        
+       // var editor = new FroalaEditor('#content', {
+       //     imageUploadUrl: '/api/images'
+       // });
+
         // does not work need to find a different way to do the same api call that this is trying to do
 
         // const featuredImageUploadElement = document.getElementById('featuredImageUpload')
+        // const featuredImageUrl = document.getElementById('featuredImageUrl')
+        // const featuredImageDisplay = document.getElementById('featuredImageDisplay')
 
         
         // async function uploadFeaturedImage(e: Event) {
@@ -93,12 +103,16 @@
         //         },
         //         body: data
         //     }).then(respone => Response.json())
-        //         .then(result => console.log(result))
+        //         .then(result => {
+        //              featuredImageUrl = result.link;
+        //              featuredImageDisplay.style.display = 'block';
+        //              featuredImageDisplay.src = result.link;
+        // })
 
 
         // }
 
-        // featuredImageUploadElement?.addEventListener('change', uploadFeaturedImage);
+        // featuredImageUploadElement?.addEventListener('submit', uploadFeaturedImage);
     </script>
    
 

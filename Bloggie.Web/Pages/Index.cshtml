@@ -4,7 +4,51 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container col-xxl-8 px-4 py-5">
+    <div class="row align-items-center g-5 py-5">
+        <div class="col-12 col-lg-6">
+            <h1 class="display-5 fw-bold lh-1 mb-3">
+                Bloggie - The Dev Blog
+            </h1>
+            <p class="lead">Bloggie is the home to coding blogs covering a vast range of 
+                topics like HTML, CSS, Javascript, ASP.NET, C#, Angular, SQL, etc.
+                Want to read the lastest dev articles? Join the bloggie and get weekly blogs right
+                in your email.
+            </p>
+        </div>
+        <div class="col-12 col-lg-6">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmedia.istockphoto.com%2Fid%2F2148532339%2Fphoto%2Fclose-up-of-programmer-coding-at-desk.jpg%3Fs%3D1024x1024%26w%3Dis%26k%3D20%26c%3Du0eOfb2ugTXhBCX-q3jJ4BaI_4YKw7oF4goMas7VZ5g%3D&f=1&nofb=1&ipt=4c39b36d1e6612acdbf77881e465871f933166c6a66732d0ef7f085b22dd08ae&ipo=images"
+                 class="d-block mx-lg-auto img-fluid" width="400" alt="Closeup Of Programmer Coding At Desk." />
+        </div>
+    </div>
 </div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-6">
+            <h2 class="mb-5 display-3">Blogs</h2>
+            @if (Model.Blogs != null && Model.Blogs.Any())
+            {
+                @foreach (var blog in Model.Blogs)
+                {
+                    <div class="mb-5 bg-light box-shadow">
+                        @* <img src="@blog.FeaturedImageUrl" alt="@blog.Heading" class="mb-2 d-block img-fluid" /> *@
+                        <div class="px-4 py-4">
+                            <h2 class="mb-2">@blog.Heading</h2>
+                            <p>
+                                Author: @blog.Author
+                                <br />
+                                Date Published: @blog.PublishedDate.ToShortDateString()
+                            </p>
+                            <p class="mb-2">@blog.ShortDescription</p>
+                            <a href="/blog/@blog.UrlHandle" class="btn btn-dark">Read More</a>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+
+

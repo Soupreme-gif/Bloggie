@@ -67,6 +67,12 @@ namespace Bloggie.Web.Repositories
             await _bloggieDbContext.SaveChangesAsync();
             return existingBlogPost;
         }
+
+        public async Task<BlogPost> GetAsync(string urlHandle)
+        {
+            
+            return await _bloggieDbContext.BlogPosts.FirstOrDefaultAsync(x => x.UrlHandle == urlHandle);
+        }
     }
 }
 

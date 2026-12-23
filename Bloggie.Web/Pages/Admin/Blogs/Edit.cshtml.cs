@@ -18,6 +18,9 @@ namespace Bloggie.Web.Pages.Admin.Blogs
         [BindProperty]
         public IFormFile FeaturedImage { get; set; }
 
+        [BindProperty]
+        public string Tags { get; set; }
+
         public EditModel(IBlogPostRepository blogPostRepository)
         {
             _blogPostRepository = blogPostRepository;
@@ -26,7 +29,13 @@ namespace Bloggie.Web.Pages.Admin.Blogs
         public async Task OnGet(Guid id)
         {
 
-            BlogPost = await  _blogPostRepository.GetAsync(id);
+            BlogPost = await _blogPostRepository.GetAsync(id);
+
+            // this if will display the tags that each blog post has in a comment seperated list if tags are present
+            if(BlogPost != null && BlogPost.Tags != null)
+            {
+                Tags = string.Join(',', BlogPost.Tags.Select(x => x.Name));
+            }
 
         }
 
@@ -35,6 +44,9 @@ namespace Bloggie.Web.Pages.Admin.Blogs
             try
             {
                 //throw new Exception();
+
+                // This code below takes and all of the tags that are seperated by commas and splits them into individual tags and adds them to the list.
+                BlogPost.Tags = new List<Tag>(Tags.Split(',').Select(x => new Tag() { Name = x.Trim() }));
 
                 await _blogPostRepository.UpdateAsync(BlogPost);
 

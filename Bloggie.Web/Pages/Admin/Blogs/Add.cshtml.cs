@@ -18,6 +18,9 @@ namespace Bloggie.Web.Pages.Admin.Blogs
         [BindProperty]
         public IFormFile FeaturedImage { get; set; }
 
+        [BindProperty]
+        public string Tags { get; set; }
+
         public AddModel(IBlogPostRepository blogPostRepository)
         {
             _blogPostRepository = blogPostRepository;
@@ -29,7 +32,7 @@ namespace Bloggie.Web.Pages.Admin.Blogs
         }
 
         public async Task<IActionResult> OnPost()
-        { 
+        {
 
             var blogPost = new BlogPost()
             {
@@ -42,6 +45,8 @@ namespace Bloggie.Web.Pages.Admin.Blogs
                 PublishedDate = AddBlogPostRequest.PublishedDate,
                 Author = AddBlogPostRequest.Author,
                 Visible = AddBlogPostRequest.Visible,
+                // This code below takes and all of the tags that are seperated by commas and splits them into individual tags and adds them to the list.
+                Tags = new List<Tag>(Tags.Split(',').Select(x => new Tag() { Name = x.Trim() }))
             };
             
             await _blogPostRepository.AddAsync(blogPost);

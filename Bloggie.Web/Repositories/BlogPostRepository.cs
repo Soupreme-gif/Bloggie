@@ -39,17 +39,25 @@ namespace Bloggie.Web.Repositories
 
         public async Task<IEnumerable<BlogPost>> GetAllAsync()
         {
-            return await _bloggieDbContext.BlogPosts.ToListAsync();
+            return await _bloggieDbContext.BlogPosts.Include(nameof(BlogPost.Tags)).ToListAsync();
         }
 
         public async Task<BlogPost> GetAsync(Guid id)
         {
-            return await _bloggieDbContext.BlogPosts.FindAsync(id);
+            return await _bloggieDbContext.BlogPosts.Include(nameof(BlogPost.Tags))
+                .FirstOrDefaultAsync(x => x.Id == id);
+        }
+
+        public async Task<BlogPost> GetAsync(string urlHandle)
+        {
+
+            return await _bloggieDbContext.BlogPosts.Include(nameof(BlogPost.Tags)).FirstOrDefaultAsync(x => x.UrlHandle == urlHandle);
         }
 
         public async Task<BlogPost> UpdateAsync(BlogPost blogPost)
         {
-            var existingBlogPost = await _bloggieDbContext.BlogPosts.FindAsync(blogPost.Id);
+            var existingBlogPost = await _bloggieDbContext.BlogPosts.Include(nameof(BlogPost.Tags))
+                .FirstOrDefaultAsync(x => x.Id == blogPost.Id);
 
             if (existingBlogPost != null)
             {
@@ -64,15 +72,22 @@ namespace Bloggie.Web.Repositories
                 existingBlogPost.Visible = blogPost.Visible;
             }
 
+            
+            if(blogPost.Tags != null && blogPost.Tags.Any())
+            {
+                // Delete all existing Tags
+                _bloggieDbContext.RemoveRange(existingBlogPost.Tags);
+
+                // Add new Tags
+                blogPost.Tags.ToList().ForEach(x => x.BlogPostId = existingBlogPost.Id);
+                await _bloggieDbContext.AddRangeAsync(blogPost.Tags);
+            }
+
             await _bloggieDbContext.SaveChangesAsync();
             return existingBlogPost;
         }
 
-        public async Task<BlogPost> GetAsync(string urlHandle)
-        {
-            
-            return await _bloggieDbContext.BlogPosts.FirstOrDefaultAsync(x => x.UrlHandle == urlHandle);
-        }
+      
     }
 }
 

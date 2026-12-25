@@ -42,6 +42,14 @@ namespace Bloggie.Web.Repositories
             return await _bloggieDbContext.BlogPosts.Include(nameof(BlogPost.Tags)).ToListAsync();
         }
 
+        public async Task<IEnumerable<BlogPost>> GetAllAsync(string tagName)
+        {
+            return await (_bloggieDbContext.BlogPosts.Include(nameof(BlogPost.Tags))
+                .Where(x => x.Tags.Any(x => x.Name == tagName)))
+                .ToListAsync();
+        }
+
+
         public async Task<BlogPost> GetAsync(Guid id)
         {
             return await _bloggieDbContext.BlogPosts.Include(nameof(BlogPost.Tags))
@@ -54,6 +62,7 @@ namespace Bloggie.Web.Repositories
             return await _bloggieDbContext.BlogPosts.Include(nameof(BlogPost.Tags)).FirstOrDefaultAsync(x => x.UrlHandle == urlHandle);
         }
 
+        
         public async Task<BlogPost> UpdateAsync(BlogPost blogPost)
         {
             var existingBlogPost = await _bloggieDbContext.BlogPosts.Include(nameof(BlogPost.Tags))
@@ -87,7 +96,7 @@ namespace Bloggie.Web.Repositories
             return existingBlogPost;
         }
 
-      
+       
     }
 }
 

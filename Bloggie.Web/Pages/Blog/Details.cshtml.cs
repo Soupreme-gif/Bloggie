@@ -11,10 +11,11 @@ namespace Bloggie.Web.Pages.Blog
         private readonly IBlogPostRepository _blogPostRepository;
 
         public BlogPost BlogPost { get; set; }
+        public Tag Tags { get; set; }
 
         public DetailsModel(IBlogPostRepository blogPostRepository)
         {
-            _blogPostRepository = blogPostRepository;        
+            _blogPostRepository = blogPostRepository;
         }
 
         public async Task<IActionResult> OnGet(string urlHandle)

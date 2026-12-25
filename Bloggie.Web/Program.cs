@@ -12,9 +12,10 @@ builder.Services.AddDbContext<BloggieDbContext>(options =>
 options.UseSqlServer(
     builder.Configuration.GetConnectionString("BloggieDbConnectionString")));
 
-
+// Add a builder.sercives method like the ones below when a new repository is added
 builder.Services.AddScoped<IBlogPostRepository, BlogPostRepository>();
 builder.Services.AddScoped<IImageRepository, ImageRepositoryCloudinary>();
+builder.Services.AddScoped<ITagRepository, TagRepository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

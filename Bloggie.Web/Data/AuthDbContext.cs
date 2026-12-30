@@ -7,7 +7,8 @@ namespace Bloggie.Web.Data
 {
     public class AuthDbContext : IdentityDbContext
     {
-        public AuthDbContext(DbContextOptions options) : base(options)
+        // DbContextOptions<Insert DbContext class here> options is needed if you have multiple DbContexts
+        public AuthDbContext(DbContextOptions<AuthDbContext> options) : base(options)
         {
         }
 

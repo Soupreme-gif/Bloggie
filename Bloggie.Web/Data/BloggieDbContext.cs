@@ -5,7 +5,8 @@ namespace Bloggie.Web.Data
 {
     public class BloggieDbContext : DbContext
     {
-        public BloggieDbContext(DbContextOptions options) : base(options)
+        // DbContextOptions<Insert DbContext class here> options is needed if you have multiple DbContexts
+        public BloggieDbContext(DbContextOptions<BloggieDbContext> options) : base(options)
         {
         }
 

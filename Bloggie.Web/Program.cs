@@ -20,8 +20,18 @@ options.UseSqlServer(
 // this code bellows tells the application to use Identity as well as which users and roles to use. The code uses the AuthDbContext as the source of the roles and users
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<AuthDbContext>();
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    //Default password settings
+    options.Password.RequireDigit = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireNonAlphanumeric = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequiredLength = 6;
+    options.Password.RequiredUniqueChars = 1;
+});
 
-// Add a builder.sercives method like the ones below when a new repository is added
+// Add a builder.services method like the ones below when a new repository is added
 builder.Services.AddScoped<IBlogPostRepository, BlogPostRepository>();
 builder.Services.AddScoped<IImageRepository, ImageRepositoryCloudinary>();
 builder.Services.AddScoped<ITagRepository, TagRepository>();

@@ -166,13 +166,15 @@ namespace Bloggie.Web.Migrations.AuthDb
                         {
                             Id = "9319ee67-73fc-4478-b417-ecb7c6391bcd",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "1b80d706-708b-458a-a85f-01df49cfc277",
+                            ConcurrencyStamp = "0cf4c54d-d059-44f9-89b2-157c5b5255b7",
                             Email = "superadmin@bloggie.com",
                             EmailConfirmed = false,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEPi2kAtR59WbiJKwH1ooYL/xNO78iOt6gvSUzE/V8cU2U6KA7skPzIL5NzUSGjAkWQ==",
+                            NormalizedEmail = "SUPERADMIN@BLOGGIE.COM",
+                            NormalizedUserName = "SUPERADMIN@BLOGGIE.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHa+65vij6wD+Iaqc89i3ilsumzv144HVnKizawR6ziXGFfM/CmXKImD9HfHLQZC1g==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "2d58bac4-a1dd-4cb3-84aa-7029d772dbef",
+                            SecurityStamp = "6cbe7e3a-df5a-4770-9f1b-c7dfab5b2ad7",
                             TwoFactorEnabled = false,
                             UserName = "superadmin@bloggie.com"
                         });

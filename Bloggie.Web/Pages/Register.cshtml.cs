@@ -36,28 +36,44 @@ namespace Bloggie.Web.Pages
 
             if(IdentityResult.Succeeded)
             {
-                ViewData["Notification"] = new Notification
+                var addRoleResult = await _userManager.AddToRoleAsync(user, "User");
+
+                if(addRoleResult.Succeeded)
                 {
-                    Message = "User Succesfully Registered",
-                    Type = Enums.NotificationType.Success
+                    ViewData["Notification"] = new Notification
+                    {
+                        Message = "User Succesfully Registered",
+                        Type = Enums.NotificationType.Success
 
-                };
+                    };
 
-                return Page();
+                    return Page();
+                }
+
+                
             }
 
             //if (IdentityResult.Succeeded)
             //{
-            //    var notification = new Notification
+
+            //   var addRoleResult = await _userManager.AddToRoleAsync(user, "User");
+
+            //   if(addRoleResult.Succeeded)
+            //   {
+            //    ViewData["Notification"] = new Notification
             //    {
-            //        Message = "New blog created!",
+            //        Message = "User Succesfully Registered",
             //        Type = Enums.NotificationType.Success
+
             //    };
 
-            //    //JsonSerializer is nessesary because "TempData" gets sent to another page as an Http request which can't pass complex objects like the notification variable above
+            //    JsonSerializer is nessesary because "TempData" gets sent to another page as an Http request which can't pass complex objects like the notification variable above
             //    TempData["Notification"] = JsonSerializer.Serialize(notification);
 
-            //    return RedirectToPage("/Admin/Blogs/List");
+            //    return RedirectToPage("Index");
+            //}
+
+
             //}
 
 

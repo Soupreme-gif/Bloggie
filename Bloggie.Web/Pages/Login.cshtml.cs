@@ -22,13 +22,19 @@ namespace Bloggie.Web.Pages
         {
         }
 
-        public async Task<IActionResult> OnPost()
+        // parmameter name must be the same is in the browser which in this case is ReturnUrl
+        public async Task<IActionResult> OnPost(string ReturnUrl)
         {
            var signInResult = await _signInManager.PasswordSignInAsync(
                 LoginViewModel.Username, LoginViewModel.Password, false, false);
            
            if(signInResult.Succeeded)
            {
+                if(!string.IsNullOrWhiteSpace(ReturnUrl))
+                {
+                    return RedirectToPage(ReturnUrl);
+                }
+
                 return RedirectToPage("Index");
            }
            else

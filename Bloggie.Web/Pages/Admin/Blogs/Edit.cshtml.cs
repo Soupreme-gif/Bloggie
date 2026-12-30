@@ -2,12 +2,14 @@ using Bloggie.Web.Data;
 using Bloggie.Web.Models.Domain;
 using Bloggie.Web.Models.ViewModels;
 using Bloggie.Web.Repositories;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Text.Json;
 
 namespace Bloggie.Web.Pages.Admin.Blogs
 {
+    [Authorize(Roles = "Admin")]
     public class EditModel : PageModel
     {
         private readonly IBlogPostRepository _blogPostRepository;
@@ -57,6 +59,7 @@ namespace Bloggie.Web.Pages.Admin.Blogs
                 };
 
                 //JsonSerializer is nessesary because "TempData" gets sent to another page as an Http request which can't pass complex objects like the notification variable above
+                //The value in the quotation marks in TempData[""] or ViewData[""] is Notification because it has to match the class
                 TempData["Notification"] = JsonSerializer.Serialize(notification);
 
                 return RedirectToPage("/Admin/Blogs/List");
@@ -70,6 +73,7 @@ namespace Bloggie.Web.Pages.Admin.Blogs
                 };
 
                 //JsonSerializer is nessesary because "TempData" gets sent to another page as an Http request which can't pass complex objects like the notification variable above
+                //The value in the quotation marks in TempData[""] or ViewData[""] is Notification because it has to match the class
                 TempData["Notification"] = JsonSerializer.Serialize(notification);
 
                 return RedirectToPage("/Admin/Blogs/List");
